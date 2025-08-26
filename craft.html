@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粤剧表演工艺 - 粤剧文化</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#B22222',
+                        secondary: '#D4AF37',
+                        accent: '#8B4513',
+                        light: '#F5F5DC',
+                        dark: '#2D2327'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            .bg-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light bg-pattern text-dark">
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl md:text-2xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">首页</a>
+                    <a href="craft.html" class="py-2 border-b-2 border-secondary font-medium">表演工艺</a>
+                    <a href="history.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">历史发展</a>
+                    <a href="repertoire.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">传统剧目</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <div id="mobileMenu" class="md:hidden hidden mt-3 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">首页</a>
+                    <a href="craft.html" class="py-1 border-l-4 border-secondary pl-2">表演工艺</a>
+                    <a href="history.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">历史发展</a>
+                    <a href="repertoire.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">传统剧目</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <header class="relative h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://huacheng.gz-cmc.com/upload/news/image/2023/02/20/99965f3357c545cf9e036b46c4e39378.jpeg" alt="粤剧表演工艺" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/60"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(1.8rem,4vw,3rem)] font-serif font-bold mb-4 text-white text-shadow">粤剧表演工艺</h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] max-w-2xl mx-auto text-white text-shadow">唱、做、念、打，缺一不可</p>
+        </div>
+    </header>
+
+    <!-- 四大表演技艺 -->
+    <section class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">四大核心技艺</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">粤剧表演以“唱、做、念、打”为基础，四者有机结合，构成完整的表演体系</p>
+            </div>
+            
+            <!-- 1. 唱 -->
+            <div class="mb-24">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2 order-2 md:order-1">
+                        <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">唱</span>
+                        <h3 class="text-2xl md:text-3xl font-serif font-bold mb-6 text-accent">声腔婉转，以情动人</h3>
+                        <p class="text-lg leading-relaxed mb-6">
+                            “唱”是粤剧的核心，讲究“字正腔圆、声情并茂”，通过唱腔表达人物情感和剧情发展。
+                            粤剧唱腔以“梆子”“二黄”为主要声腔，称为“梆黄”体系，此外还有“牌子曲”“小曲”等辅助唱腔。
+                        </p>
+                        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                            <h4 class="font-bold text-lg mb-3 text-primary">唱腔分类</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">平喉</span>：男性角色常用，音域适中，音色浑厚，如老生、小生；
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">子喉</span>：女性角色专用，音域较高，音色清脆，如花旦、闺门旦；
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">大喉</span>：净角（花脸）专用，音域宽广，音色洪亮，用于表现威严或粗犷性格。
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-lg leading-relaxed">
+                            著名粤剧表演艺术家红线女创造的“红腔”，将京剧、昆曲的唱腔技巧融入粤剧，
+                            使子喉唱腔更加婉转细腻，成为粤剧唱腔的重要流派。
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 order-1 md:order-2">
+                        <img src="https://huacheng.gz-cmc.com/upload/news/image/2023/02/06/e3c6a587cf374b3da31385312944ca0e.jpeg" alt="粤剧演唱" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2. 做 -->
+            <div class="mb-24">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <img src="https://x0.ifengimg.com/ucms/2021_33/3533369EF7DE00F42EEE479DE13F4D44B2AC0E05_size288_w1920_h1280.jpg" alt="粤剧做功" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                    <div class="md:w-1/2">
+                        <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">做</span>
+                        <h3 class="text-2xl md:text-3xl font-serif font-bold mb-6 text-accent">身段优美，写意传神</h3>
+                        <p class="text-lg leading-relaxed mb-6">
+                            “做”即身段表演，包括手势、眼神、步法、表情等，讲究“写意传神”，通过简洁的动作表达复杂的情境。
+                            粤剧的“做”借鉴了昆曲的身段技巧，同时融入岭南民间舞蹈元素，形成独特的风格。
+                        </p>
+                        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                            <h4 class="font-bold text-lg mb-3 text-primary">经典身段举例</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">水袖功</span>：通过水袖的甩、抛、抖、绕，表现人物喜怒哀乐，如“挥袖表愤怒”“掩袖表害羞”；
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">扇子功</span>：不同角色有不同扇法，花旦用团扇显娇柔，小生用折扇显文雅，丑角用蒲扇显诙谐；
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">步法</span>：老生走“八字步”显稳重，花旦走“碎步”显轻盈，净角走“虎步”显威严。
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-lg leading-relaxed">
+                            粤剧的“做”追求“形神兼备”，如表演“骑马”无需真马，仅通过扬鞭、摆身、抬腿等动作，
+                            即可让观众联想到骑马的场景，体现传统戏曲的写意美学。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. 念 -->
+            <div class="mb-24">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2 order-2 md:order-1">
+                        <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">念</span>
+                        <h3 class="text-2xl md:text-3xl font-serif font-bold mb-6 text-accent">吐字清晰，抑扬顿挫</h3>
+                        <p class="text-lg leading-relaxed mb-6">
+                            “念”即念白，是粤剧对话和独白的表演方式，分为“韵白”和“口白”两种，讲究“吐字清晰、抑扬顿挫、富有节奏感”。
+                            念白不仅是剧情的交代，更是人物性格的体现。
+                        </p>
+                        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                            <h4 class="font-bold text-lg mb-3 text-primary">念白分类</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">韵白</span>：接近诗词格律，有固定的节奏和韵律，常用于正式场合（如朝堂对话、祭祖仪式），
+                                        语言多为半文半白，显庄重典雅；
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">口白</span>：接近口语，灵活自然，常用于日常对话，语言为粤语方言，
+                                        不同角色有不同口音（如老生显沉稳，丑角显诙谐），拉近与观众的距离。
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-lg leading-relaxed">
+                            粤剧念白注重“声随情变”，如表现愤怒时语速加快、声调提高，表现悲伤时语速放缓、声调低沉，
+                            通过声音的变化让观众更易代入剧情。
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 order-1 md:order-2">
+                        <img src="https://huacheng.gz-cmc.com/upload/news/image/2023/02/24/e1f2d0709ba14ed282da527b155503bd.jpeg" alt="粤剧念白" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. 打 -->
+            <div>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.27f16da926a46dab092f0af1d7045654?rik=TuODmsVDLcgyxA&riu=http%3a%2f%2fnews.sznews.com%2fpic%2f2021-10%2f12%2f177f5cc4-6471-488c-874f-192824159679858f587a-d2d2-4fc5-91b5-8b907c5889e3.jpeg&ehk=UJpa8pLWaasMREo%2fZ%2fTJeGA8f%2bC6hf9e3cpWr89tfw0%3d&risl=&pid=ImgRaw&r=0" alt="粤剧武打" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                    <div class="md:w-1/2">
+                        <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">打</span>
+                        <h3 class="text-2xl md:text-3xl font-serif font-bold mb-6 text-accent">武打精彩，刚柔并济</h3>
+                        <p class="text-lg leading-relaxed mb-6">
+                            “打”即武打表演，是粤剧武戏的核心，融合了中国武术（如少林拳、太极拳）和传统戏曲武打技巧，
+                            讲究“惊险逼真、刚柔并济”，既要有武术的力度，又要有舞蹈的美感。
+                        </p>
+                        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                            <h4 class="font-bold text-lg mb-3 text-primary">武打形式分类</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">徒手对打</span>：无武器的拳脚功夫，如“单拳”“双掌”“飞脚”，动作简洁有力；
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">器械对打</span>：使用刀、枪、剑、戟等传统兵器，如“刀对枪”“剑对戟”，
+                                        讲究招式规范、配合默契，著名的有“十八般武艺”表演；
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <span class="font-bold">特技表演</span>：如“翻筋斗”“跳台”“喷火”“变脸”等，增加表演的惊险性和观赏性，
+                                        是粤剧武戏的亮点。
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-lg leading-relaxed">
+                            粤剧武打注重“戏味”，武打动作需服务于剧情和人物，如英雄人物的武打显正义凛然，
+                            反派人物的武打显阴险狡诈，避免单纯的技巧展示。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行当分类 -->
+    <section class="py-16 bg-primary/5">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">粤剧行当分类</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">粤剧行当分为“生、旦、净、末、丑”五大类，各类角色有固定的表演风格和服饰特点</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
+                <!-- 生 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://ts2.tc.mm.bing.net/th/id/OIP-C.DJJi9ZclzvX_LUvWNDSPugHaLI?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="生行" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">生</h3>
+                        <p class="text-gray-600 text-center text-sm">
+                            男性正面角色，分“老生”（中年以上，如帝王、大臣）、“小生”（青年男性，如书生、公子）、
+                            “武生”（擅长武打，如将军、侠客），表演稳重或俊朗。
+                        </p>
+                    </div>
+                </div>
+                <!-- 旦 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://ts2.tc.mm.bing.net/th/id/OIP-C.nhTcmHD9ZuJZ-sbk2W7O1AHaLH?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="旦行" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">旦</h3>
+                        <p class="text-gray-600 text-center text-sm">
+                            女性角色，分“花旦”（年轻活泼，如丫鬟、村姑）、“闺门旦”（大家闺秀，如小姐）、
+                            “老旦”（老年女性，如母亲、祖母）、“武旦”（擅长武打，如女将），表演柔美或英姿飒爽。
+                        </p>
+                    </div>
+                </div>
+                <!-- 净 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://ts3.tc.mm.bing.net/th/id/OIP-C.OrfgR-7OvFN985m2zpvUlgAAAA?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="净行" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">净</h3>
+                        <p class="text-gray-600 text-center text-sm">
+                            俗称“花脸”，多为性格鲜明的男性角色，分“正净”（忠臣良将，如包公）、“副净”（反派角色，如奸臣、恶霸），
+                            脸谱色彩夸张，表演威严或凶狠。
+                        </p>
+                    </div>
+                </div>
+                <!-- 末 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.0f775bd6ed3374e8cad91b3b8a6940f8?rik=cgxUNM39nV3d5A&riu=http%3a%2f%2fwww.sh.chinanews.com%2f2019%2f1110%2fU817P939DT20191110210411.jpeg&ehk=4tsmMSLd1bdr9%2bjrHkwUhGn6jcwyVaxh0vQ4xgXiVxc%3d&risl=&pid=ImgRaw&r=0" alt="末行" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">末</h3>
+                        <p class="text-gray-600 text-center text-sm">
+                            老年男性角色，如老臣、老仆人，表演沉稳老练，后来逐渐与“老生”合并，成为“生行”的分支，
+                            服饰多为深色，体现庄重。
+                        </p>
+                    </div>
+                </div>
+                <!-- 丑 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://www.gzlib.org.cn/u/cms/www/20190715/20190715161942530004.jpg" alt="丑行" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">丑</h3>
+                        <p class="text-gray-600 text-center text-sm">
+                            喜剧角色，分“文丑”（擅长机智幽默，如书生、官员）、“武丑”（擅长武打滑稽，如侠客、小偷），
+                            脸谱多为“豆腐块”白斑，表演诙谐风趣，调节剧情气氛。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-wechat text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-youtube-play text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-instagram text-xl"></i></a>
+                </div>
+                <div class="text-gray-400 text-sm">培正中学 初一5班 福星π队</div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-center gap-6 text-sm text-gray-400">
+                <a href="#" class="hover:text-secondary transition-colors">关于我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">联系我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">隐私政策</a>
+                <a href="#" class="hover:text-secondary transition-colors">使用条款</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互脚本 -->
+    <script>
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('py-2', window.scrollY > 50);
+            navbar.classList.toggle('py-3', window.scrollY <= 50);
+        });
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i class="fa fa-bars"></i>' 
+                : '<i class="fa fa-times"></i>';
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

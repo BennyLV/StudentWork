@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粤剧传统剧目 - 粤剧文化</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#B22222',
+                        secondary: '#D4AF37',
+                        accent: '#8B4513',
+                        light: '#F5F5DC',
+                        dark: '#2D2327'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            .bg-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light bg-pattern text-dark">
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl md:text-2xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">首页</a>
+                    <a href="craft.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">表演工艺</a>
+                    <a href="history.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">历史发展</a>
+                    <a href="repertoire.html" class="py-2 border-b-2 border-secondary font-medium">传统剧目</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <div id="mobileMenu" class="md:hidden hidden mt-3 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">首页</a>
+                    <a href="craft.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">表演工艺</a>
+                    <a href="history.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">历史发展</a>
+                    <a href="repertoire.html" class="py-1 border-l-4 border-secondary pl-2">传统剧目</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <header class="relative h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://huacheng.gz-cmc.com/upload/news/image/2023/02/20/99965f3357c545cf9e036b46c4e39378.jpeg" alt="粤剧传统剧目" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/60"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(1.8rem,4vw,3rem)] font-serif font-bold mb-4 text-white text-shadow">粤剧传统剧目</h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] max-w-2xl mx-auto text-white text-shadow">百年传承的艺术瑰宝</p>
+        </div>
+    </header>
+
+    <!-- 剧目分类 -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">剧目分类</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">粤剧剧目题材广泛，内容丰富，大致可分为以下几类，反映了不同历史时期的社会风貌和人文精神</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- 历史故事类 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 flex items-center justify-center bg-primary/10">
+                        <i class="fa fa-history text-primary text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">历史故事类</h3>
+                        <p class="text-gray-700 text-center">
+                            取材于中国历史事件和人物，展现重大历史变迁和英雄人物事迹，
+                            具有深厚的历史底蕴和教育意义。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 民间传说类 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 flex items-center justify-center bg-primary/10">
+                        <i class="fa fa-book text-primary text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">民间传说类</h3>
+                        <p class="text-gray-700 text-center">
+                            改编自民间神话、传说和爱情故事，情节曲折动人，
+                            富有想象力，反映了劳动人民的智慧和美好愿望。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 伦理道德类 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 flex items-center justify-center bg-primary/10">
+                        <i class="fa fa-balance-scale text-primary text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-center text-accent">伦理道德类</h3>
+                        <p class="text-gray-700 text-center">
+                            以家庭伦理、社会道德为主题，宣扬忠孝节义、善恶有报等价值观，
+                            具有较强的社会教化功能。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经典剧目 -->
+    <section class="py-16 bg-primary/5">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">经典剧目赏析</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">历经百年舞台考验，这些剧目成为粤剧艺术的代表作，深受观众喜爱</p>
+            </div>
+            
+            <!-- 帝女花 -->
+            <div class="max-w-6xl mx-auto mb-24 bg-white rounded-xl shadow-xl overflow-hidden">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-2/5">
+                        <img src="https://www.sztv.com.cn/ysz/upload/HttpImage/mrtpsc/2022/01/05/195f2e32eb0344f794dffb6467ffc3e0.png" alt="帝女花" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:w-3/5 p-8 md:p-12">
+                        <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">民间传说类</span>
+                        <h3 class="text-3xl font-serif font-bold mb-6 text-accent">帝女花</h3>
+                        <div class="flex items-center mb-6">
+                            <span class="text-gray-600 mr-4"><i class="fa fa-calendar mr-1"></i> 创作于1957年</span>
+                            <span class="text-gray-600"><i class="fa fa-star mr-1 text-secondary"></i> 任剑辉、白雪仙代表作</span>
+                        </div>
+                        <p class="text-lg leading-relaxed mb-6">
+                            《帝女花》是粤剧的经典之作，由唐涤生改编自清代传奇《鼎峙春秋》。
+                            故事讲述明末崇祯皇帝之女长平公主与驸马周世显的爱情悲剧，
+                            以明朝灭亡为背景，展现了家国情怀与忠贞爱情的冲突。
+                        </p>
+                        <p class="text-lg leading-relaxed mb-6">
+                            剧中"香夭"一折最为著名，描写长平公主与周世显在成婚之夜共饮毒酒殉国的情景，
+                            唱词优美，表演细腻，情感真挚，是粤剧舞台上久演不衰的经典片段。
+                        </p>
+                        <div class="border-t border-gray-200 pt-6">
+                            <h4 class="font-bold text-lg mb-3">经典唱段</h4>
+                            <p class="italic text-gray-700">"落花满天蔽月光，借一杯附荐凤台上。帝女花带泪上香，愿丧生回谢爹娘......"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 紫钗记 -->
+            <div class="max-w-6xl mx-auto mb-24 bg-white rounded-xl shadow-xl overflow-hidden">
+                <div class="flex flex-col md:flex-row-reverse">
+                    <div class="md:w-2/5">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.1d4d3fcf40ed27c051df538bae65a8f6?rik=ff267owl4Qd8JQ&riu=http%3a%2f%2fwww.sswhg.cn%2fPublic%2fseekimg%2f20190514%2f5cdacb42dda7e.jpg&ehk=HN48N1TX1cNeUAAkL%2begBcxQ4iQ0OsSm2aD4HIaZZFI%3d&risl=&pid=ImgRaw&r=0" alt="紫钗记" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:w-3/5 p-8 md:p-12">
+                        <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">爱情故事类</span>
+                        <h3 class="text-3xl font-serif font-bold mb-6 text-accent">紫钗记</h3>
+                        <div class="flex items-center mb-6">
+                            <span class="text-gray-600 mr-4"><i class="fa fa-calendar mr-1"></i> 改编于1956年</span>
+                            <span class="text-gray-600"><i class="fa fa-star mr-1 text-secondary"></i> 仙凤鸣剧团经典</span>
+                        </div>
+                        <p class="text-lg leading-relaxed mb-6">
+                            《紫钗记》改编自唐代传奇《霍小玉传》，由唐涤生重新创作。
+                            故事讲述才子李益与歌妓霍小玉以紫玉钗定情，历经强权阻挠，
+                            最终在侠士黄衫客帮助下有情人终成眷属。
+                        </p>
+                        <p class="text-lg leading-relaxed mb-6">
+                            剧中"拾钗"、"折柳"、"阳关"等折充满浪漫色彩，音乐优美动听，
+                            人物刻画细腻，是粤剧中爱情题材的代表作，展现了对真挚爱情的赞美
+                            和对封建势力的反抗。
+                        </p>
+                        <div class="border-t border-gray-200 pt-6">
+                            <h4 class="font-bold text-lg mb-3">经典唱段</h4>
+                            <p class="italic text-gray-700">"恨锁重楼，愁添病酒，紫钗仍在，人去难留。相思两地，梦魂空瘦，一纸报平安，欲寄还休......"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 搜书院 -->
+            <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-2/5">
+                        <img src="https://ts4.tc.mm.bing.net/th/id/OIP-C.Th4s7LkQX23-tv3Ic597KAHaK3?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="搜书院" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:w-3/5 p-8 md:p-12">
+                        <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">历史故事类</span>
+                        <h3 class="text-3xl font-serif font-bold mb-6 text-accent">搜书院</h3>
+                        <div class="flex items-center mb-6">
+                            <span class="text-gray-600 mr-4"><i class="fa fa-calendar mr-1"></i> 创作于1956年</span>
+                            <span class="text-gray-600"><i class="fa fa-star mr-1 text-secondary"></i> 马师曾、红线女代表作</span>
+                        </div>
+                        <p class="text-lg leading-relaxed mb-6">
+                            《搜书院》根据清代发生在海南琼台书院的真实故事改编，
+                            讲述了婢女翠莲为逃避镇台的逼婚，投奔琼台书院，
+                            与书生张逸民相爱，在书院掌教谢宝的帮助下终成眷属的故事。
+                        </p>
+                        <p class="text-lg leading-relaxed mb-6">
+                            该剧是粤剧现代改革的典范，语言生动风趣，人物形象鲜明，
+                            既保留了传统粤剧的艺术特色，又融入了新的表现手法，
+                            特别是红线女饰演的翠莲和马师曾饰演的谢宝，
+                            成为粤剧舞台上的经典形象。
+                        </p>
+                        <div class="border-t border-gray-200 pt-6">
+                            <h4 class="font-bold text-lg mb-3">经典唱段</h4>
+                            <p class="italic text-gray-700">"柴房自叹泪涟涟，身世凄凉有谁怜。恨只恨我生不逢时遭劫难，沦落为奴受熬煎......"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 其他重要剧目 -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">其他重要剧目</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">粤剧宝库中还有许多经典作品，共同构成了丰富的粤剧艺术体系</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- 胡不归 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://nfassetoss.southcn.com/__asset/c9ea079c58/6c73d54e2a.webp" alt="胡不归" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-accent">胡不归</h3>
+                        <p class="text-gray-600 text-sm mb-3"><i class="fa fa-star mr-1 text-secondary"></i> 薛觉先代表作</p>
+                        <p class="text-gray-700 text-sm">
+                            经典伦理悲剧，讲述富家子萍生与其妻颦娘的爱情故事，
+                            因家婆从中作梗导致颦娘病逝，萍生悔恨终生。"哭坟"一折最为著名。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 苦凤莺怜 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://ts4.tc.mm.bing.net/th/id/OIP-C.4WgrEn_BjY2pm236IagxjgAAAA?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="苦凤莺怜" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-accent">苦凤莺怜</h3>
+                        <p class="text-gray-600 text-sm mb-3"><i class="fa fa-star mr-1 text-secondary"></i> 马师曾代表作</p>
+                        <p class="text-gray-700 text-sm">
+                            讲述书生余侠魂与歌妓冷雪秋的爱情故事，反映了社会底层人民的苦难，
+                            马师曾创造的"乞儿喉"唱腔在此剧中大放异彩。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 关汉卿 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.d090e321190e64f528cdb9bc604833f2?rik=DTKeR7TIAiO4vQ&riu=http%3a%2f%2fpic.baike.soso.com%2fp%2f20131220%2f20131220131000-365407646.jpg&ehk=qF7qyA9jhLRSgZCeHwoYrD792%2fWLeW5Wzjmw55XRPtc%3d&risl=&pid=ImgRaw&r=0" alt="关汉卿" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-accent">关汉卿</h3>
+                        <p class="text-gray-600 text-sm mb-3"><i class="fa fa-star mr-1 text-secondary"></i> 红线女代表作</p>
+                        <p class="text-gray-700 text-sm">
+                            以元代戏剧家关汉卿创作《窦娥冤》的过程为主线，展现了古代文人的正义感，
+                            红线女在剧中创造的"爽水袖"表演成为粤剧旦角表演的经典范式。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 六国大封相 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://ts2.tc.mm.bing.net/th/id/OIP-C.wE2Xitc1LuBYYCR0qQMjogHaE7?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="六国大封相" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-accent">六国大封相</h3>
+                        <p class="text-gray-600 text-sm mb-3"><i class="fa fa-star mr-1 text-secondary"></i> 粤剧开场戏经典</p>
+                        <p class="text-gray-700 text-sm">
+                            传统粤剧的开场大戏，取材于《东周列国志》，讲述苏秦游说六国合纵抗秦的故事，
+                            场面宏大，服饰华丽，集中展示粤剧的表演程式和技艺。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 宝莲灯 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://img.alicdn.com/bao/uploaded/i3/2660603815/O1CN01sw4trg1e3JYww5WTH_!!0-item_pic.jpg" alt="宝莲灯" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-accent">宝莲灯</h3>
+                        <p class="text-gray-600 text-sm mb-3"><i class="fa fa-star mr-1 text-secondary"></i> 神话传说剧</p>
+                        <p class="text-gray-700 text-sm">
+                            改编自中国著名神话传说，讲述沉香劈山救母的故事，
+                            剧中融合了多种粤剧绝技，舞台效果绚丽，深受观众喜爱，是粤剧中的神话经典。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 白蛇传·情 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://ts4.tc.mm.bing.net/th/id/OIP-C.4Q5rQTKpi8rTsBM864TMYwHaKo?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="白蛇传·情" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-accent">白蛇传·情</h3>
+                        <p class="text-gray-600 text-sm mb-3"><i class="fa fa-star mr-1 text-secondary"></i> 现代创新经典</p>
+                        <p class="text-gray-700 text-sm">
+                            改编自传统神话《白蛇传》，在保留经典情节的基础上融入现代审美，
+                            2019年改编为3D粤剧电影，将粤剧艺术推向新的高度，吸引了众多年轻观众。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-wechat text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-youtube-play text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-instagram text-xl"></i></a>
+                </div>
+                <div class="text-gray-400 text-sm">培正中学 初一5班 福星π队</div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-center gap-6 text-sm text-gray-400">
+                <a href="#" class="hover:text-secondary transition-colors">关于我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">联系我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">隐私政策</a>
+                <a href="#" class="hover:text-secondary transition-colors">使用条款</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('py-2', window.scrollY > 50);
+            navbar.classList.toggle('py-3', window.scrollY <= 50);
+        });
+        
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i class="fa fa-bars"></i>' 
+                : '<i class="fa fa-times"></i>';
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+
+        // 图片加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.classList.add('opacity-0', 'transition-opacity', 'duration-700');
+                img.onload = function() {
+                    this.classList.remove('opacity-0');
+                    this.classList.add('opacity-100');
+                }
+                // 如果图片已经缓存
+                if (img.complete) {
+                    img.classList.remove('opacity-0');
+                    img.classList.add('opacity-100');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+    

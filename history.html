@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粤剧历史发展 - 粤剧文化</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#B22222',
+                        secondary: '#D4AF37',
+                        accent: '#8B4513',
+                        light: '#F5F5DC',
+                        dark: '#2D2327'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            .bg-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light bg-pattern text-dark">
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl md:text-2xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">首页</a>
+                    <a href="craft.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">表演工艺</a>
+                    <a href="history.html" class="py-2 border-b-2 border-secondary font-medium">历史发展</a>
+                    <a href="repertoire.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">传统剧目</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <div id="mobileMenu" class="md:hidden hidden mt-3 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">首页</a>
+                    <a href="craft.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">表演工艺</a>
+                    <a href="history.html" class="py-1 border-l-4 border-secondary pl-2">历史发展</a>
+                    <a href="repertoire.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">传统剧目</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <header class="relative h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://huacheng.gz-cmc.com/upload/news/image/2023/02/20/99965f3357c545cf9e036b46c4e39378.jpeg" alt="粤剧历史发展" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/60"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(1.8rem,4vw,3rem)] font-serif font-bold mb-4 text-white text-shadow">粤剧历史发展</h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] max-w-2xl mx-auto text-white text-shadow">三百年沧桑，一脉相承</p>
+        </div>
+    </header>
+
+    <!-- 历史时间线 -->
+    <section class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">发展历程</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">粤剧的形成与发展跨越三个多世纪，历经多次变革，成为岭南文化的重要符号</p>
+            </div>
+            
+            <div class="relative max-w-5xl mx-auto">
+                <!-- 中轴线 -->
+                <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-1 bg-primary/30 transform md:translate-x-[-0.5rem]"></div>
+                
+                <!-- 1. 起源期（清初 - 18世纪中叶） -->
+                <div class="mb-16 relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:order-1">
+                            <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">起源期</span>
+                            <h3 class="text-2xl font-serif font-bold mb-4 text-accent">清初 - 18世纪中叶</h3>
+                            <p class="text-lg leading-relaxed mb-4">
+                                粤剧起源于清初，当时弋阳腔、昆腔、梆子腔等北方戏曲声腔传入广东，
+                                与岭南民间音乐（如粤讴、龙舟说唱）、舞蹈及民俗文化相结合，
+                                形成早期的"广腔"或"广东戏"，主要在民间庙会、节庆活动中演出。
+                            </p>
+                            <p class="text-lg leading-relaxed">
+                                此时的粤剧以"外江班"（外地戏班）为主，使用官话演唱，内容多为传统历史故事，
+                                尚未形成鲜明的地方特色，是粤剧的萌芽阶段。
+                            </p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-primary transform -translate-x-1/2 md:translate-x-[-0.75rem] z-10"></div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2">
+                            <img src="https://imagecloud.thepaper.cn/thepaper/image/340/244/289.jpeg" alt="粤剧起源" class="rounded-lg shadow-lg w-full h-auto">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2. 形成期（18世纪中叶 - 19世纪中叶） -->
+                <div class="mb-16 relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 md:order-1">
+                            <img src="https://gips0.baidu.com/it/u=1141248206,1574237033&fm=3074&app=3074&f=JPEG" alt="粤剧形成" class="rounded-lg shadow-lg w-full h-auto">
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-primary transform -translate-x-1/2 md:translate-x-[-0.75rem] z-10"></div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2">
+                            <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">形成期</span>
+                            <h3 class="text-2xl font-serif font-bold mb-4 text-accent">18世纪中叶 - 19世纪中叶</h3>
+                            <p class="text-lg leading-relaxed mb-4">
+                                乾隆年间，"本地班"（广东本土戏班）兴起，逐渐取代"外江班"成为主流。
+                                本地班开始使用粤语演唱，吸收岭南民间艺术元素，
+                                形成了"梆黄"声腔体系（梆子、二黄），粤剧的地方特色逐渐鲜明。
+                            </p>
+                            <p class="text-lg leading-relaxed">
+                                1854年，粤剧艺人李文茂领导红巾军起义，起义失败后，粤剧被清政府禁演近20年。
+                                解禁后，粤剧艺人吸取教训，对剧目和表演进行改革，
+                                减少政治内容，增加民间故事，使粤剧更贴近百姓生活。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3. 成熟期（19世纪末 - 20世纪中叶） -->
+                <div class="mb-16 relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:order-1">
+                            <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">成熟期</span>
+                            <h3 class="text-2xl font-serif font-bold mb-4 text-accent">19世纪末 - 20世纪中叶</h3>
+                            <p class="text-lg leading-relaxed mb-4">
+                                清末民初，粤剧进入黄金发展期，戏班数量激增，名伶辈出，
+                                如"粤剧泰斗"马师曾、薛觉先等，他们对粤剧进行了重大改革，
+                                吸收话剧、电影的表现手法，改良舞台布景和服饰，使粤剧更具观赏性。
+                            </p>
+                            <p class="text-lg leading-relaxed mb-4">
+                                这一时期，粤剧开始向海外传播，在东南亚、北美等地的粤语社区扎根，
+                                成为联系海外华人的文化纽带。同时，粤剧学校兴起，
+                                系统培养专业人才，使粤剧表演更加规范化。
+                            </p>
+                            <p class="text-lg leading-relaxed">
+                                抗日战争时期，粤剧艺人创作了《抗战泪》《血溅宝山城》等爱国剧目，
+                                以艺术形式宣传抗日，体现了强烈的民族精神。
+                            </p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-primary transform -translate-x-1/2 md:translate-x-[-0.75rem] z-10"></div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2">
+                            <img src="https://6ycpai.ycwb.com/pic/2024-03/05/52538685_ea01a771-ecb5-4aa6-a829-98a58e0817d3.jpg" alt="粤剧成熟期" class="rounded-lg shadow-lg w-full h-auto">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 4. 现代发展期（20世纪中叶 - 至今） -->
+                <div class="relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 md:order-1">
+                            <img src="https://q3.itc.cn/q_70/images03/20241022/837a0a77cfbc4e968c5d39fad4855138.jpeg" alt="粤剧现代发展" class="rounded-lg shadow-lg w-full h-auto">
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-primary transform -translate-x-1/2 md:translate-x-[-0.75rem] z-10"></div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2">
+                            <span class="inline-block bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">现代发展期</span>
+                            <h3 class="text-2xl font-serif font-bold mb-4 text-accent">20世纪中叶 - 至今</h3>
+                            <p class="text-lg leading-relaxed mb-4">
+                                20世纪50年代后，粤剧在中国大陆和港澳地区并行发展。
+                                大陆成立了专业粤剧院团，整理改编传统剧目，创作现代题材作品；
+                                香港粤剧则与电影结合，产生了大量粤剧电影，影响广泛。
+                            </p>
+                            <p class="text-lg leading-relaxed mb-4">
+                                2009年9月30日，粤剧被联合国教科文组织列入《人类非物质文化遗产代表作名录》，
+                                标志着其文化价值获得国际认可。此后，粤剧的保护与传承受到更多重视。
+                            </p>
+                            <p class="text-lg leading-relaxed">
+                                近年来，粤剧在坚守传统的同时不断创新，通过进校园、新媒体传播、
+                                跨界合作等方式吸引年轻观众，如3D粤剧电影《白蛇传·情》的成功，
+                                展现了粤剧在新时代的生命力。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史名人 -->
+    <section class="py-16 bg-primary/5">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">粤剧名家</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">数百年发展中，涌现出众多粤剧大师，他们为粤剧的传承与创新做出重要贡献</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <!-- 红线女 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.1b7fa70895106d23c10cf56ad47a2b91?rik=0X19ERqf0UNBcA&riu=http%3a%2f%2fwk.impress.sinaimg.cn%2fmaxwidth.600%2fsto.kan.weibo.com%2fcea3184f9f5981131f16003a071ed9a7.jpg%3fwidth%3d300%26height%3d451&ehk=qPk%2fcDcuOgKspzlRSNBhY2pRRLg6XSNzXnzj%2f0WyXPo%3d&risl=&pid=ImgRaw&r=0" alt="红线女" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-center text-accent">红线女</h3>
+                        <p class="text-gray-600 text-center text-sm mb-3">1924 - 2013</p>
+                        <p class="text-gray-700 text-center text-sm">
+                            粤剧"红派"艺术创始人，擅长旦角，创造了独具特色的"红腔"，
+                            代表作《搜书院》《关汉卿》等，对粤剧发展影响深远。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 马师曾 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.LS_Xm9foEaG2csn8N0D8_gAAAA?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="马师曾" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-center text-accent">马师曾</h3>
+                        <p class="text-gray-600 text-center text-sm mb-3">1900 - 1964</p>
+                        <p class="text-gray-700 text-center text-sm">
+                            粤剧"马派"艺术创始人，擅长丑生、须生，表演诙谐幽默，
+                            创立"马腔"，代表作《苦凤莺怜》《搜书院》等。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 薛觉先 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.e329ba6110d00cf5ba8b2c47e19c4d2b?rik=xvFNVeBMZESAAA&pid=ImgRaw&r=0" alt="薛觉先" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-center text-accent">薛觉先</h3>
+                        <p class="text-gray-600 text-center text-sm mb-3">1904 - 1956</p>
+                        <p class="text-gray-700 text-center text-sm">
+                            粤剧"薛派"艺术创始人，文武双全，戏路宽广，
+                            对粤剧进行多项改革，代表作《胡不归》《王昭君》等。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 任剑辉 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.j7n96KbXvEQ6vvb7HarK3gAAAA?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="任剑辉" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2 text-center text-accent">任剑辉</h3>
+                        <p class="text-gray-600 text-center text-sm mb-3">1913 - 1989</p>
+                        <p class="text-gray-700 text-center text-sm">
+                            著名粤剧女文武生，与白雪仙合作创立"仙凤鸣"剧团，
+                            代表作《帝女花》《紫钗记》等，影响深远。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-wechat text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-youtube-play text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-instagram text-xl"></i></a>
+                </div>
+                <div class="text-gray-400 text-sm">培正中学 初一5班 福星π队</div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-center gap-6 text-sm text-gray-400">
+                <a href="#" class="hover:text-secondary transition-colors">关于我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">联系我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">隐私政策</a>
+                <a href="#" class="hover:text-secondary transition-colors">使用条款</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('py-2', window.scrollY > 50);
+            navbar.classList.toggle('py-3', window.scrollY <= 50);
+        });
+        
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i class="fa fa-bars"></i>' 
+                : '<i class="fa fa-times"></i>';
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

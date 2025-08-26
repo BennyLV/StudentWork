@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粤剧文化 - 首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#B22222', // 中国红（主色调）
+                        secondary: '#D4AF37', // 金色（辅助色）
+                        accent: '#8B4513', // 棕色（点缀色）
+                        light: '#F5F5DC', // 米色（背景色）
+                        dark: '#2D2327'  // 深棕色（文字/页脚色）
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'], // 衬线字体体现传统感
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            .bg-pattern { /* 传统纹理背景 */
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light bg-pattern text-dark">
+    <!-- 导航栏（所有页面统一，确保跳转正常） -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl md:text-2xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="py-2 border-b-2 border-secondary font-medium">首页</a>
+                    <a href="craft.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">表演工艺</a>
+                    <a href="history.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">历史发展</a>
+                    <a href="repertoire.html" class="py-2 border-b-2 border-transparent hover:border-secondary transition-colors">传统剧目</a>
+                </div>
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <!-- 移动端导航菜单 -->
+            <div id="mobileMenu" class="md:hidden hidden mt-3 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="py-1 border-l-4 border-secondary pl-2">首页</a>
+                    <a href="craft.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">表演工艺</a>
+                    <a href="history.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">历史发展</a>
+                    <a href="repertoire.html" class="py-1 border-l-4 border-transparent hover:border-secondary pl-2 transition-colors">传统剧目</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页封面 -->
+    <header class="relative h-[80vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://huacheng.gz-cmc.com/upload/news/image/2023/02/20/99965f3357c545cf9e036b46c4e39378.jpeg" alt="粤剧封面" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/70"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center text-white">
+            <h1 class="text-[clamp(2rem,6vw,4rem)] font-serif font-bold mb-6 text-shadow">粤剧</h1>
+            <p class="text-[clamp(1.2rem,3vw,1.8rem)] mb-8 max-w-3xl mx-auto text-shadow">
+                岭南文化瑰宝 · 人类非物质文化遗产
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#intro" class="bg-primary hover:bg-primary/80 text-white px-8 py-3 rounded-full font-medium transition-all transform hover:scale-105">
+                    了解更多 <i class="fa fa-angle-down ml-2"></i>
+                </a>
+                <a href="repertoire.html" class="bg-transparent border-2 border-white hover:border-secondary hover:text-secondary px-8 py-3 rounded-full font-medium transition-all">
+                    经典剧目 <i class="fa fa-play-circle ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 粤剧简介 -->
+    <section id="intro" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary text-center">粤剧概况</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-12"></div>
+                
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/2">
+                        <img src="https://boot-img.xuexi.cn/contribute_img/20191213113115/38694945931742102.jpg" alt="粤剧表演" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                    <div class="md:w-1/2">
+                        <p class="text-lg leading-relaxed mb-6">
+                            粤剧，又称“广东大戏”“广府戏”，是流行于广东、广西、香港、澳门及海外粤语地区的传统戏曲剧种，
+                            起源于清初，融合了弋阳腔、昆腔、梆子腔等戏曲声腔，吸收岭南民间音乐、舞蹈及民俗文化，
+                            形成独具特色的艺术风格。
+                        </p>
+                        <p class="text-lg leading-relaxed mb-6">
+                            2009年9月30日，粤剧被联合国教科文组织列入《人类非物质文化遗产代表作名录》，
+                            成为中国继昆曲、京剧后第三个入选的戏曲剧种，标志着其文化价值获得国际认可。
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            粤剧以“唱、做、念、打”为核心表演体系，行当分为“生、旦、净、末、丑”，
+                            剧目题材涵盖历史故事、民间传说、爱情悲剧等，语言以粤语为主，唱腔婉转悠扬，
+                            表演细腻传神，是岭南文化的重要载体。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 粤剧核心特色 -->
+    <section class="py-16 bg-primary/5">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary">核心艺术特色</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                <p class="text-lg">粤剧艺术融合多元文化，形成四大鲜明特色</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <!-- 特色1：声腔 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-microphone text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-accent">独特声腔</h3>
+                    <p class="text-gray-600 text-center">
+                        以“梆子”“二黄”为主要声腔，融合岭南民歌、龙舟说唱等民间音乐，
+                        唱腔婉转流畅，分“平喉”“子喉”“大喉”，适应不同角色。
+                    </p>
+                </div>
+                <!-- 特色2：服饰 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-user text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-accent">华丽服饰</h3>
+                    <p class="text-gray-600 text-center">
+                        服饰借鉴明清服饰风格，融合粤地特色，分为“官衣”“褶子”“靠”等，
+                        刺绣精美，色彩艳丽，配合角色身份彰显人物性格。
+                    </p>
+                </div>
+                <!-- 特色3：脸谱 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-user-secret text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-accent">鲜明脸谱</h3>
+                    <p class="text-gray-600 text-center">
+                        脸谱色彩有固定寓意：红色表忠义，白色表奸诈，黑色表刚直，
+                        图案简洁夸张，通过面部化妆快速区分角色善恶忠奸。
+                    </p>
+                </div>
+                <!-- 特色4：道具 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-umbrella text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-accent">写意道具</h3>
+                    <p class="text-gray-600 text-center">
+                        遵循“以虚代实”原则，如“马鞭代马”“船桨代船”，
+                        道具简洁却能引发观众联想，体现传统戏曲的写意美学。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 粤剧传承现状 -->
+    <section class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-serif font-bold mb-6 text-primary text-center">传承与发展</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-12"></div>
+                
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-2/5">
+                            <img src="https://huacheng.gz-cmc.com/upload/news/image/2023/01/18/daf0cb4f46274a73a8d7b4bb25fdf55e.jpeg" alt="粤剧传承" class="h-full w-full object-cover">
+                        </div>
+                        <div class="p-8 md:p-12 md:w-3/5">
+                            <h3 class="text-2xl font-serif font-bold mb-6 text-accent">古今交融，焕发生机</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg">进校园与社区</h4>
+                                        <p class="text-gray-600">多地开展“粤剧进校园”活动，开设兴趣班、举办讲座，培养青少年对粤剧的兴趣。</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg">创新改编</h4>
+                                        <p class="text-gray-600">结合现代科技（如3D舞台、LED背景）改编传统剧目，推出《白蛇传·情》等创新作品，吸引年轻观众。</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg">海外传播</h4>
+                                        <p class="text-gray-600">粤剧团体频繁赴海外演出，在东南亚、欧美等地设立传承基地，成为中外文化交流的桥梁。</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg">数字化保护</h4>
+                                        <p class="text-gray-600">建立粤剧数据库，对经典剧目、表演技艺进行数字化记录，为传承提供技术支持。</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（所有页面统一） -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <i class="fa fa-music text-secondary text-2xl mr-2"></i>
+                    <span class="text-xl font-serif font-bold">粤剧文化</span>
+                </div>
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-wechat text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-youtube-play text-xl"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors"><i class="fa fa-instagram text-xl"></i></a>
+                </div>
+                <div class="text-gray-400 text-sm">培正中学 初一5班 福星π队</div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-center gap-6 text-sm text-gray-400">
+                <a href="#" class="hover:text-secondary transition-colors">关于我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">联系我们</a>
+                <a href="#" class="hover:text-secondary transition-colors">隐私政策</a>
+                <a href="#" class="hover:text-secondary transition-colors">使用条款</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互脚本（所有页面统一） -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('py-2', window.scrollY > 50);
+            navbar.classList.toggle('py-3', window.scrollY <= 50);
+        });
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i class="fa fa-bars"></i>' 
+                : '<i class="fa fa-times"></i>';
+        });
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
